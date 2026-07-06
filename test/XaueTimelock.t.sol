@@ -47,10 +47,10 @@ contract XaueTimelockTest is Test {
         proposers[0] = safe;
         address[] memory executors = new address[](1);
         executors[0] = safe;
-        timelock = new XaueTimelock(DELAY, proposers, executors, deployer);
-
         // Deploy governed target; bootstrap admin = deployer for setup.
         target = new MockGoverned(deployer);
+
+        timelock = new XaueTimelock(DELAY, proposers, executors, deployer, address(target), safe);
 
         // Migration: grant sensitive roles to the timelock, operator stays instant on `operator`,
         // then revoke deployer's direct admin so only the timelock governs sensitive ops.
